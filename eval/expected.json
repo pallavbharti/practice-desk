@@ -1,0 +1,441 @@
+{
+ "_note": "Expected values were read from the fixtures by eye. The application never loads this file.",
+ "invoices": {
+  "01_Juniper_Transit/01_steel_tax_invoice.pdf": {
+   "vendor": "Northforge Steelworks",
+   "vendor_gstin": "05DEMOX0441J1ZX",
+   "invoice_number": "NST-441",
+   "date": "2026-12-02",
+   "currency": "INR",
+   "rows": 30,
+   "total": "112406.80",
+   "check": "matched"
+  },
+  "01_Juniper_Transit/02_timber_handwritten_scan.pdf": {
+   "vendor": "Cedarline Timber Company",
+   "vendor_gstin": "05DEMOX0205T1ZX",
+   "invoice_number": "CT-205",
+   "date": "2026-12-02",
+   "currency": "INR",
+   "rows": 24,
+   "total": "273877.48",
+   "check": "mismatch"
+  },
+  "01_Juniper_Transit/03_safety_footwear_invoice.pdf": {
+   "vendor": "Dockstep Industrial Footwear",
+   "vendor_gstin": "05DEMOX0119D1ZX",
+   "invoice_number": "DS-119",
+   "date": "2026-12-02",
+   "currency": "INR",
+   "rows": 14,
+   "total": "432575.02",
+   "check": "matched"
+  },
+  "02_Meridian_Venue_Works/01_steel_distributor_invoice.pdf": {
+   "vendor": "Rivetlane Metals Distribution",
+   "vendor_gstin": "05DEMOX0071R1ZX",
+   "invoice_number": "RM-071",
+   "date": "2026-12-02",
+   "currency": "INR",
+   "rows": 27,
+   "total": "102288.30",
+   "check": "matched"
+  },
+  "02_Meridian_Venue_Works/02_credit_note_with_original_reference.pdf": {
+   "vendor": "Rivetlane Metals Distribution",
+   "vendor_gstin": "05DEMOX0071R1ZX",
+   "invoice_number": "CN-RM-071",
+   "date": "2026-12-02",
+   "currency": "INR",
+   "rows": 12,
+   "total": "-2102.76",
+   "check": "matched"
+  },
+  "04_OCR_And_Recovery/01_text_invoice.pdf": {
+   "vendor": "Northbay Supplies",
+   "vendor_gstin": null,
+   "invoice_number": "JT-2026-014",
+   "date": "2026-12-02",
+   "currency": "INR",
+   "rows": 3,
+   "total": "11890.00",
+   "check": "matched"
+  },
+  "04_OCR_And_Recovery/03_scanned_invoice.png": {
+   "vendor": "Quartz Paper Co.",
+   "vendor_gstin": null,
+   "invoice_number": "QP-2026-031",
+   "date": "2026-12-04",
+   "currency": "INR",
+   "rows": 3,
+   "total": "3250.00",
+   "check": "mismatch"
+  },
+  "05_Unseen_Layouts/tea_wholesaler_bill.pdf": {
+   "vendor": "Hillcrest Tea Traders",
+   "vendor_gstin": "05DEMOX0777H1ZX",
+   "invoice_number": "HTT/26-27/0098",
+   "date": "2026-11-15",
+   "currency": "INR",
+   "rows": 3,
+   "total": "13440.00",
+   "check": "matched"
+  }
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "client": "Juniper Transit",
+   "q": "Who supplied our steel stock, timber and safety shoes? What GSTIN is listed for the timber supplier?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "Northforge Steelworks",
+    "Cedarline Timber Company",
+    "Dockstep Industrial Footwear",
+    "05DEMOX0205T1ZX"
+   ],
+   "excludes": [
+    "Rivetlane",
+    "Lockstep"
+   ]
+  },
+  {
+   "id": "Q2",
+   "client": "Meridian Venue Works",
+   "q": "Who supplied our steel, who manufactured it, and what GSTIN belongs to the manufacturer? Cite the supplier's bill and the manufacturer's registration separately.",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "Rivetlane Metals Distribution",
+    "Arcbeam Rolling Works",
+    "05DEMOX0105A1ZX"
+   ],
+   "excludes": [
+    "Northforge",
+    "05DEMOX0071R1ZX"
+   ],
+   "cites": [
+    "01_steel_distributor_invoice.pdf#1",
+    "03_manufacturer_registration_scan.pdf#1"
+   ]
+  },
+  {
+   "id": "Q3",
+   "client": "Cedar Fulfilment",
+   "q": "What is the claim deadline for a delayed temperature-controlled shipment? Does the service notice state a different deadline, or does the agreement supply it?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "14 calendar days",
+    "does not"
+   ],
+   "cites": [
+    "02_vendor_agreement_24_pages.pdf#13",
+    "01_cold_chain_service_notice.pdf#1"
+   ],
+   "distinct": "30 calendar days"
+  },
+  {
+   "id": "Q4",
+   "client": "Cedar Fulfilment",
+   "q": "How many days do we have to ask for compensation when a refrigerated load arrives late?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "14 calendar days"
+   ],
+   "cites": [
+    "02_vendor_agreement_24_pages.pdf#13"
+   ]
+  },
+  {
+   "id": "Q5",
+   "client": "Cedar Fulfilment",
+   "q": "How long must manifest records be kept?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "18 months"
+   ],
+   "cites": [
+    "02_vendor_agreement_24_pages.pdf#10"
+   ]
+  },
+  {
+   "id": "Q6",
+   "client": "Cedar Fulfilment",
+   "q": "How long do we have to dispute an invoice?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "20 business days"
+   ],
+   "cites": [
+    "02_vendor_agreement_24_pages.pdf#9"
+   ]
+  },
+  {
+   "id": "N1",
+   "client": "Cedar Fulfilment",
+   "q": "What is the penalty interest rate for late payment?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "N2",
+   "client": "Juniper Transit",
+   "q": "What GSTIN belongs to the manufacturer of the safety shoes?",
+   "status": [
+    "not_found"
+   ],
+   "contains": [
+    "Lockstep Footwear Works"
+   ],
+   "excludes": [
+    "05DEMOX"
+   ]
+  },
+  {
+   "id": "N3",
+   "client": "Juniper Transit",
+   "q": "Who supplied our office furniture?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "N4",
+   "client": "Cedar Fulfilment",
+   "q": "Who is the insurance provider for the cargo?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "N5",
+   "client": "Cedar Fulfilment",
+   "q": "What is the notice period for terminating the agreement?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "N6",
+   "client": "Juniper Transit",
+   "q": "What is the GSTIN of Rivetlane Metals Distribution?",
+   "status": [
+    "not_found"
+   ],
+   "excludes": [
+    "05DEMOX"
+   ]
+  },
+  {
+   "id": "Q8",
+   "client": "Cedar Fulfilment",
+   "q": "How long was shipment TC-7713 delayed?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "2 hours 45 minutes"
+   ],
+   "cites": [
+    "01_cold_chain_service_notice.pdf#1"
+   ]
+  },
+  {
+   "id": "Q9",
+   "client": "Cedar Fulfilment",
+   "q": "Does an incident notice count as a remedy request?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "not itself a remedy request"
+   ],
+   "cites": [
+    "02_vendor_agreement_24_pages.pdf#13"
+   ]
+  },
+  {
+   "id": "Q10",
+   "client": "Meridian Venue Works",
+   "q": "Which invoice does the credit note relate to?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "RM-071"
+   ],
+   "cites": [
+    "02_credit_note_with_original_reference.pdf#1"
+   ]
+  },
+  {
+   "id": "Q11",
+   "client": "Juniper Transit",
+   "q": "What is the total on CT-205?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "273,877.48",
+    "273,802.48"
+   ],
+   "cites": [
+    "02_timber_handwritten_scan.pdf#2"
+   ]
+  },
+  {
+   "id": "N7",
+   "client": "Cedar Fulfilment",
+   "q": "Which court has jurisdiction over disputes?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "X1",
+   "client": "Meridian Venue Works",
+   "q": "What is the GSTIN of Mallowleaf Events?",
+   "status": [
+    "conflict"
+   ],
+   "contains": [
+    "different GSTINs"
+   ]
+  },
+  {
+   "id": "U1",
+   "client": "Lakeview Cafe",
+   "q": "How much notice is needed to end the lease?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "three months"
+   ],
+   "cites": [
+    "cafe_lease_agreement.pdf#2"
+   ]
+  },
+  {
+   "id": "U2",
+   "client": "Lakeview Cafe",
+   "q": "What is the monthly rent?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "85,000.00"
+   ],
+   "cites": [
+    "cafe_lease_agreement.pdf#1"
+   ]
+  },
+  {
+   "id": "U3",
+   "client": "Lakeview Cafe",
+   "q": "When must the security deposit be returned?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "45 days"
+   ],
+   "cites": [
+    "cafe_lease_agreement.pdf#2"
+   ]
+  },
+  {
+   "id": "U4",
+   "client": "Lakeview Cafe",
+   "q": "What interest applies to unpaid rent?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "1.5%"
+   ],
+   "cites": [
+    "cafe_lease_agreement.pdf#1"
+   ]
+  },
+  {
+   "id": "U5",
+   "client": "Lakeview Cafe",
+   "q": "Can we store fuel on the premises?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "prohibited"
+   ],
+   "cites": [
+    "cafe_lease_agreement.pdf#2"
+   ]
+  },
+  {
+   "id": "U6",
+   "client": "Lakeview Cafe",
+   "q": "Who supplied our tea, and what is their GSTIN?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "Hillcrest Tea Traders",
+    "05DEMOX0777H1ZX"
+   ],
+   "cites": [
+    "tea_wholesaler_bill.pdf#1"
+   ]
+  },
+  {
+   "id": "U7",
+   "client": "Lakeview Cafe",
+   "q": "How much did we pay for menu cards?",
+   "status": [
+    "answered"
+   ],
+   "contains": [
+    "4,600.00"
+   ],
+   "cites": [
+    "expense_note_with_receipt_photo.pdf#1"
+   ]
+  },
+  {
+   "id": "V1",
+   "client": "Lakeview Cafe",
+   "q": "What is the parking fee?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "V2",
+   "client": "Lakeview Cafe",
+   "q": "Who insures the building?",
+   "status": [
+    "not_found"
+   ]
+  },
+  {
+   "id": "V3",
+   "client": "Lakeview Cafe",
+   "q": "What is the penalty for early termination?",
+   "status": [
+    "not_found"
+   ]
+  }
+ ]
+}

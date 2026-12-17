@@ -1,0 +1,67 @@
+# API, two worker lanes and PostgreSQL on one machine. Only Caddy is reachable from outside.
+x-app: &app
+  build: .
+  image: practice-desk
+  restart: unless-stopped
+  environment: &env
+    DATABASE_URL: postgresql://pd_api:${API_DB_PASSWORD:?set in .env}@db:5432/practicedesk
+    WORKER_DATABASE_URL: postgresql://pd_worker:${WORKER_DB_PASSWORD:?set in .env}@db:5432/practicedesk
+    STORAGE_DIR: /data/files
+    DEMO_MODE: ${DEMO_MODE:-false}
+  volumes: [files:/data/files]
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: practicedesk
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?set in .env}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d practicedesk"], interval: 5s, timeout: 3s, retries: 20 }
+
+  migrate:                       # the only container that ever sees the admin credentials
+    build: .
+    image: practice-desk
+    command: python -m app.migrate
+    environment:
+      ADMIN_DATABASE_URL: postgresql://postgres:${DB_ADMIN_PASSWORD}@db:5432/practicedesk
+      API_DB_PASSWORD: ${API_DB_PASSWORD}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD}
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *app
+    environment:
+      <<: *env
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      OPS_TOKEN: ${OPS_TOKEN:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    ports: ["127.0.0.1:8000:8000"]
+    mem_limit: 1g
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"], interval: 15s, timeout: 5s, retries: 5, start_period: 20s }
+
+  worker:
+    <<: *app
+    command: python -m app.worker --lanes light
+    mem_limit: 1g
+
+  worker-ocr:
+    <<: *app
+    command: python -m app.worker --lanes ocr
+    mem_limit: 1500m
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: [public]           # started only on the server: docker compose --profile public up -d
+    restart: unless-stopped
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:-localhost}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./deploy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [api]
+
+volumes: { pg: {}, files: {}, caddy: {} }
