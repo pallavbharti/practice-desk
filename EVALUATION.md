@@ -42,7 +42,7 @@ Four simultaneous uploads of one file; a stale worker's write being refused; a c
 ## Not verified
 
 - The optional Gemini and Groq calls were tested with a stub, not a live key.
-- The container build was not run in the development environment; CI builds it and runs the evaluation inside it.
+- The container image was built and the full evaluation passed inside it in GitHub Actions (CI).
 - Load was tried only up to 8 parallel questions.
 
 ## Limitation to fix next
