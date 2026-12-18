@@ -2,7 +2,7 @@
 
 Document intelligence for accounting practices. Firms upload client paperwork, Practice Desk reads it in the background, and accountants ask questions whose answers link to the exact line that supports them. Built for the UBI SDE take-home.
 
-- **Live demo:** _add URL after deployment_. Test logins are in the private submission form.
+- **Live demo:** [_add URL after deployment_](https://practicedesk-pallav.eastasia.cloudapp.azure.com). Test logins are in the private submission form.
 - **Design:** [HLD](HLD/architecture.md) · [LLD](LLD/api-contracts.md) · [Evaluation](EVALUATION.md)
 
 ## What works
